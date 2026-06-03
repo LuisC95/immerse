@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Immerse — Inglés invisible</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  html, body { height: 100%; }
+  body {
+    background:
+      radial-gradient(120% 90% at 50% 0%, #1a1416 0%, #0a0809 60%);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+  #stage { position: fixed; inset: 0; display: grid; place-items: center; overflow: hidden; }
+  #scaler { display: block; }
+  #device-mount { transform-origin: top left; }
+  /* the phone screen root sizing — App renders .screen absolute inside the frame */
+  #app-screen { position: absolute; inset: 0; }
+</style>
+<template id="__bundler_thumbnail" data-bg-color="#0F0C0E">
+  <svg viewBox="0 0 400 300" xmlns="http://www.w3.org/2000/svg">
+    <rect x="140" y="30" width="120" height="240" rx="20" fill="#1C1614" stroke="#FF6F61" stroke-width="2"/>
+    <rect x="148" y="46" width="104" height="180" rx="4" fill="#2A1E1C"/>
+    <polygon points="186,120 216,136 186,152" fill="#FF6F61" opacity="0.9"/>
+    <rect x="160" y="196" width="60" height="14" rx="7" fill="#FF6F61" opacity="0.6"/>
+    <circle cx="186" cy="240" r="3" fill="#FF6F61" opacity="0.5"/>
+    <circle cx="200" cy="240" r="3" fill="#FFB08A" opacity="0.4"/>
+    <circle cx="214" cy="240" r="3" fill="#FF6F61" opacity="0.3"/>
+  </svg>
+</template>
+</head>
+<body>
+  <div id="stage">
+    <div id="scaler">
+      <div id="device-mount"></div>
+    </div>
+  </div>
+
+  <script src="https://unpkg.com/react@18.3.1/umd/react.development.js" integrity="sha384-hD6/rw4ppMLGNu3tX5cjIb+uRZ7UkRJ6BPkLpg4hAu/6onKUg4lLsHAs9EBPT82L" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/react-dom@18.3.1/umd/react-dom.development.js" integrity="sha384-u6aeetuaXnQ38mYT8rp6sbXaQe3NL9t+IBXmnYxwkUI2Hw4bsp2Wvmx4yRQF1uAm" crossorigin="anonymous"></script>
+  <script src="https://unpkg.com/@babel/standalone@7.29.0/babel.min.js" integrity="sha384-m08KidiNqLdpJqLq95G/LEi8Qvjl/xUYll3QILypMoQ65QorJ9Lvtp2RXYGBFj1y" crossorigin="anonymous"></script>
+
+  <script type="text/babel" src="ios-frame.jsx"></script>
+  <script type="text/babel" src="tweaks-panel.jsx"></script>
+  <script type="text/babel" src="icons.jsx"></script>
+  <script type="text/babel" src="data.jsx"></script>
+  <script type="text/babel" src="feed.jsx"></script>
+  <script type="text/babel" src="challenge.jsx"></script>
+  <script type="text/babel" src="feedback.jsx"></script>
+  <script type="text/babel" src="worldmap.jsx"></script>
+  <script type="text/babel" src="chat.jsx"></script>
+  <script type="text/babel" src="onboarding.jsx"></script>
+  <script type="text/babel" src="app.jsx"></script>
+
+  <script type="text/babel" data-presets="react">
+    const W = 402, H = 874;
+    const IOSDevice = window.IOSDevice;
+    function Mount() {
+      return (
+        <IOSDevice dark width={W} height={H}>
+          {React.createElement(window.App)}
+        </IOSDevice>
+      );
+    }
+    ReactDOM.createRoot(document.getElementById('device-mount')).render(<Mount />);
+
+    function fit() {
+      const pad = 16;
+      const s = Math.min((window.innerWidth - pad) / W, (window.innerHeight - pad) / H, 1.1);
+      const mount = document.getElementById('device-mount');
+      const scaler = document.getElementById('scaler');
+      mount.style.transform = `scale(${s})`;
+      // the wrapper takes the *scaled* size so grid-centering positions it correctly
+      scaler.style.width = (W * s) + 'px';
+      scaler.style.height = (H * s) + 'px';
+    }
+    window.addEventListener('resize', fit);
+    fit();
+  </script>
+</body>
+</html>

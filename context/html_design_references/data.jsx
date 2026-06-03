@@ -1,0 +1,190 @@
+/* global window */
+(function () {
+  window.SHORTS = [
+    {
+      id: 1,
+      title: 'Morning Routines',
+      speaker: 'Emma',
+      country: 'USA',
+      flag: '🇺🇸',
+      accent: 'American',
+      level: 'A2',
+      topic: 'Daily Life',
+      topicColor: '#4ADE80',
+      gradient: ['#1a3a2a', '#0d2018'],
+      quote: '"I usually grab a coffee and scroll through the news before I even get out of bed."',
+      vocabulary: 'grab',
+      vocabDef: 'Tomar/agarrar algo rápidamente',
+      vocabExample: '"Can you grab me a bottle of water?"',
+      fullText: 'I usually grab a coffee and scroll through the news before I even get out of bed. It takes me about 20 minutes to actually feel awake. Then I have a quick shower, get dressed, and commute to work.',
+      challenge: {
+        question: 'In the phrase "I grab a coffee", what does "grab" mean?',
+        options: ['To quickly take or get something', 'To buy from a store', 'To make at home', 'To drop accidentally'],
+        correct: 0,
+        explanation: '"Grab" in informal English means to quickly take or get something, often in a casual or hurried way. E.g. "Let\'s grab some food before the movie."',
+        xp: 50,
+      },
+    },
+    {
+      id: 2,
+      title: 'Office Small Talk',
+      speaker: 'James',
+      country: 'UK',
+      flag: '🇬🇧',
+      accent: 'British',
+      level: 'B1',
+      topic: 'Work',
+      topicColor: '#60A5FA',
+      gradient: ['#1a2a3d', '#0d1826'],
+      quote: '"Just touching base to see if we\'re still on track for the Friday deadline."',
+      vocabulary: 'touching base',
+      vocabDef: 'Contactar brevemente para ponerse al día',
+      vocabExample: '"I\'ll touch base with the team tomorrow morning."',
+      fullText: 'Just touching base to see if we\'re still on track for the Friday deadline. I know we\'ve had a lot on our plates lately, but I wanted to make sure we\'re all aligned. No worries if you need more time — just give me a heads up.',
+      challenge: {
+        question: '"Give me a heads up" means…',
+        options: ['Warn me or inform me in advance', 'Look up at me', 'Give me a promotion', 'Show me the document'],
+        correct: 0,
+        explanation: '"Heads up" is an informal expression meaning to give someone a warning or advance notice about something. Very common in professional settings.',
+        xp: 55,
+      },
+    },
+    {
+      id: 3,
+      title: 'Road Trip Vocabulary',
+      speaker: 'Ava',
+      country: 'Australia',
+      flag: '🇦🇺',
+      accent: 'Australian',
+      level: 'A2',
+      topic: 'Travel',
+      topicColor: '#FBBF24',
+      gradient: ['#3a2a10', '#201608'],
+      quote: '"We hit the road at dawn and made a detour to see the coastal cliffs. Totally worth it."',
+      vocabulary: 'hit the road',
+      vocabDef: 'Iniciar un viaje, salir a la carretera',
+      vocabExample: '"We should hit the road early to avoid traffic."',
+      fullText: 'We hit the road at dawn and made a detour to see the coastal cliffs — totally worth it. The drive took longer than expected because we kept pulling over to take photos. By the time we arrived, we were exhausted but buzzing with excitement.',
+      challenge: {
+        question: 'What does "make a detour" mean?',
+        options: ['Take a longer, indirect route', 'Drive faster than usual', 'Stop for fuel', 'Get lost on the road'],
+        correct: 0,
+        explanation: 'A "detour" is a longer or alternative route taken to avoid something or visit an extra place. "We made a detour through the mountains to see the view."',
+        xp: 50,
+      },
+    },
+    {
+      id: 4,
+      title: 'Tech & Startup Slang',
+      speaker: 'Marcus',
+      country: 'Canada',
+      flag: '🇨🇦',
+      accent: 'Canadian',
+      level: 'B2',
+      topic: 'Technology',
+      topicColor: '#A78BFA',
+      gradient: ['#201a3d', '#110e26'],
+      quote: '"We need to pivot fast or we\'ll lose our runway. The MVP is good but it\'s not moving the needle."',
+      vocabulary: 'pivot',
+      vocabDef: 'Cambiar la estrategia o dirección del negocio',
+      vocabExample: '"After the market research, we decided to pivot our entire product strategy."',
+      fullText: 'We need to pivot fast or we\'ll lose our runway. The MVP is good but it\'s not moving the needle. I think we need to double down on B2B, cut the consumer side, and get to profitability before our next raise.',
+      challenge: {
+        question: 'In a startup context, "runway" refers to…',
+        options: ['How long a company can operate before running out of money', 'A product launch plan', 'A marketing strategy', 'The speed of development'],
+        correct: 0,
+        explanation: '"Runway" in startup language means the amount of time a company can continue operating before it runs out of funding. "We have 8 months of runway left."',
+        xp: 65,
+      },
+    },
+    {
+      id: 5,
+      title: 'Movie Night Chat',
+      speaker: 'Sofia',
+      country: 'Ireland',
+      flag: '🇮🇪',
+      accent: 'Irish',
+      level: 'B1',
+      topic: 'Culture',
+      topicColor: '#F472B6',
+      gradient: ['#3a1a2d', '#200d18'],
+      quote: '"That plot twist totally threw me off. I didn\'t see it coming at all — it was an absolute banger."',
+      vocabulary: 'threw me off',
+      vocabDef: 'Confundir o sorprender a alguien',
+      vocabExample: '"The sudden change in plans threw me off completely."',
+      fullText: 'That plot twist totally threw me off. I didn\'t see it coming at all — it was an absolute banger of a film. The cinematography was stunning, and I was on the edge of my seat the whole time. Honestly one of the best things I\'ve watched this year.',
+      challenge: {
+        question: 'What does "I was on the edge of my seat" express?',
+        options: ['I was very excited or tense, fully engaged', 'I was physically uncomfortable', 'I wanted to leave', 'I fell asleep during the film'],
+        correct: 0,
+        explanation: '"On the edge of my seat" is an idiom meaning you were so excited, nervous or engaged that you couldn\'t relax. Often used for thrilling films, sports, or events.',
+        xp: 55,
+      },
+    },
+  ];
+
+  window.WORLD_REGIONS = [
+    { id: 'us', name: 'American', country: 'USA', flag: '🇺🇸', unlocked: true, stars: 3, xp: 320, lessons: 12, x: 18, y: 48 },
+    { id: 'uk', name: 'British',  country: 'UK',  flag: '🇬🇧', unlocked: true, stars: 2, xp: 180, lessons: 8,  x: 44, y: 28 },
+    { id: 'au', name: 'Australian', country: 'Australia', flag: '🇦🇺', unlocked: true, stars: 1, xp: 60, lessons: 4, x: 80, y: 70 },
+    { id: 'ca', name: 'Canadian', country: 'Canada', flag: '🇨🇦', unlocked: false, stars: 0, xp: 0, lessons: 0, x: 22, y: 26 },
+    { id: 'ie', name: 'Irish',    country: 'Ireland', flag: '🇮🇪', unlocked: false, stars: 0, xp: 0, lessons: 0, x: 38, y: 31 },
+    { id: 'za', name: 'South African', country: 'S. Africa', flag: '🇿🇦', unlocked: false, stars: 0, xp: 0, lessons: 0, x: 52, y: 72 },
+    { id: 'in', name: 'Indian',   country: 'India', flag: '🇮🇳', unlocked: false, stars: 0, xp: 0, lessons: 0, x: 68, y: 50 },
+    { id: 'sg', name: 'Singaporean', country: 'Singapore', flag: '🇸🇬', unlocked: false, stars: 0, xp: 0, lessons: 0, x: 76, y: 58 },
+  ];
+
+  window.ONBOARDING = [
+    {
+      emoji: '🌍',
+      title: 'Inglés invisible',
+      subtitle: 'Aprende mientras disfrutas. Sin libros, sin aburrirte. Solo el inglés que el mundo realmente usa.',
+      bg: 'radial-gradient(circle at 60% 30%, rgba(255,111,97,0.18) 0%, transparent 60%)',
+    },
+    {
+      emoji: '🎬',
+      title: 'Shorts reales',
+      subtitle: 'Escucha a nativos de todo el mundo. EE.UU., Reino Unido, Australia, Irlanda… cada acento, cada cultura.',
+      bg: 'radial-gradient(circle at 40% 70%, rgba(96,165,250,0.18) 0%, transparent 60%)',
+    },
+    {
+      emoji: '⚡',
+      title: 'Retos en 10 segundos',
+      subtitle: 'Un micro-challenge después de cada short. Vocabulario real en contexto. Tu cerebro aprende sin darse cuenta.',
+      bg: 'radial-gradient(circle at 70% 50%, rgba(167,139,250,0.18) 0%, transparent 60%)',
+    },
+    {
+      emoji: '🗺️',
+      title: 'Conquista el mundo',
+      subtitle: 'Desbloquea dialectos y culturas. Sigue tu progreso en el mapa mundial del inglés.',
+      bg: 'radial-gradient(circle at 30% 40%, rgba(251,191,36,0.18) 0%, transparent 60%)',
+    },
+  ];
+
+  window.LEVELS = [
+    { id: 'A1', label: 'A1 – Principiante', desc: 'Muy pocas bases' },
+    { id: 'A2', label: 'A2 – Básico',       desc: 'Entiendo lo esencial' },
+    { id: 'B1', label: 'B1 – Intermedio',   desc: 'Me defiendo bastante bien' },
+    { id: 'B2', label: 'B2 – Avanzado',     desc: 'Fluido en muchas situaciones' },
+    { id: 'C1', label: 'C1 – Competente',   desc: 'Casi nativo' },
+  ];
+
+  window.GOALS = [
+    { id: 'travel',  emoji: '✈️', label: 'Viajar',        desc: 'Comunicarme en viajes' },
+    { id: 'work',    emoji: '💼', label: 'Trabajo',        desc: 'Inglés profesional' },
+    { id: 'culture', emoji: '🎬', label: 'Cultura',        desc: 'Series, música, memes' },
+    { id: 'exam',    emoji: '📝', label: 'Examen',         desc: 'IELTS, TOEFL, Cambridge' },
+  ];
+
+  window.INITIAL_CHAT = [
+    { id: 1, role: 'ai', text: "Hey! I'm Alex, your English coach 👋\nI'm here to help you practice real conversations. What would you like to work on today?", time: '10:02' },
+    { id: 2, role: 'ai', text: 'You can ask me anything in English — or Spanish if you\'re stuck. No judgement here! 😊', time: '10:02' },
+  ];
+
+  window.CHAT_SUGGESTIONS = [
+    "What's the difference between 'make' and 'do'?",
+    'Can we practice a job interview?',
+    'Explain the idiom "break a leg"',
+    'How do I sound more natural in English?',
+  ];
+})();

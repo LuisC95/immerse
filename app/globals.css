@@ -1,0 +1,106 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme inline {
+  --color-coral:     #FF6F61;
+  --color-peach:     #FFB08A;
+  --color-bg-deep:   #0a0809;
+  --color-bg-dark:   #1a1416;
+  --color-surface:   #1C1614;
+  --color-surface-2: #2A1E1C;
+  --color-surface-3: #3D2B28;
+  --font-sans: 'Inter', ui-sans-serif, system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html, body {
+  height: 100%;
+  background: #0a0809;
+  color: #fff;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+::-webkit-scrollbar { width: 0; height: 0; }
+
+/* ── Keyframes ────────────────────────────────────────── */
+@keyframes fadeIn    { from { opacity: 0 } to { opacity: 1 } }
+@keyframes slideUp   { from { opacity: 0; transform: translateY(28px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes slideDown { from { opacity: 0; transform: translateY(-28px) } to { opacity: 1; transform: translateY(0) } }
+@keyframes scaleIn   { from { opacity: 0; transform: scale(0.82) } to { opacity: 1; transform: scale(1) } }
+@keyframes bounceIn  { 0% { opacity: 0; transform: scale(0.3) } 55% { transform: scale(1.08) } 75% { transform: scale(0.94) } 100% { opacity: 1; transform: scale(1) } }
+@keyframes float     { 0%, 100% { transform: translateY(0) } 50% { transform: translateY(-9px) } }
+@keyframes floatUp   { 0% { opacity: 1; transform: translateY(0) scale(1) } 100% { opacity: 0; transform: translateY(-80px) scale(0.6) } }
+@keyframes waveBar   { 0%, 100% { transform: scaleY(0.28) } 50% { transform: scaleY(1) } }
+@keyframes correctPop { 0% { transform: scale(1) } 35% { transform: scale(1.06) } 65% { transform: scale(0.97) } 100% { transform: scale(1) } }
+@keyframes wrongShake { 0%, 100% { transform: translateX(0) } 20% { transform: translateX(-7px) } 40% { transform: translateX(7px) } 60% { transform: translateX(-5px) } 80% { transform: translateX(5px) } }
+@keyframes xpPop     { 0% { opacity: 0; transform: scale(0) translateY(10px) } 60% { transform: scale(1.25) translateY(-4px) } 100% { opacity: 1; transform: scale(1) translateY(0) } }
+@keyframes starSpin  { 0% { transform: rotate(0) scale(1) } 50% { transform: rotate(180deg) scale(1.4) } 100% { transform: rotate(360deg) scale(1) } }
+@keyframes pulse     { 0%, 100% { opacity: 1 } 50% { opacity: 0.4 } }
+@keyframes spin      { from { transform: rotate(0deg) } to { transform: rotate(360deg) } }
+
+.anim-fadeIn    { animation: fadeIn    0.38s ease forwards; }
+.anim-slideUp   { animation: slideUp   0.42s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.anim-slideDown { animation: slideDown 0.38s ease forwards; }
+.anim-scaleIn   { animation: scaleIn   0.35s cubic-bezier(0.34,1.56,0.64,1) forwards; }
+.anim-bounceIn  { animation: bounceIn  0.5s cubic-bezier(0.36,0.07,0.19,0.97) forwards; }
+.anim-float     { animation: float   3s ease-in-out infinite; }
+.anim-pulse     { animation: pulse   2s ease-in-out infinite; }
+
+.wave-bar {
+  display: inline-block;
+  width: 3px;
+  border-radius: 2px;
+  background: #FF6F61;
+  transform-origin: bottom center;
+  animation: waveBar var(--d, 0.8s) ease-in-out infinite;
+  animation-delay: var(--delay, 0s);
+}
+
+.bubble-user {
+  background: linear-gradient(135deg, #FF6F61, #FF9070);
+  color: #fff;
+  border-radius: 20px 20px 4px 20px;
+  padding: 11px 16px;
+  max-width: 78%;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.bubble-ai {
+  background: rgba(255,255,255,0.07);
+  color: #fff;
+  border-radius: 20px 20px 20px 4px;
+  padding: 11px 16px;
+  max-width: 78%;
+  font-size: 15px;
+  line-height: 1.45;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.option-btn {
+  width: 100%;
+  padding: 14px 18px;
+  border-radius: 16px;
+  text-align: left;
+  font-size: 15px;
+  font-weight: 500;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  transition: all 0.18s ease;
+  border: 1.5px solid rgba(255,255,255,0.1);
+  background: rgba(255,255,255,0.05);
+  color: #fff;
+  cursor: pointer;
+}
+.option-btn:hover:not(:disabled) { background: rgba(255,255,255,0.09); border-color: rgba(255,255,255,0.2); }
+.option-btn.correct { background: rgba(52,211,153,0.14); border-color: #34D399; color: #34D399; animation: correctPop 0.4s ease; }
+.option-btn.wrong   { background: rgba(248,113,113,0.14); border-color: #F87171; color: #F87171; animation: wrongShake 0.42s ease; }
+.option-btn.dimmed  { opacity: 0.32; pointer-events: none; }
+
+.level-badge { padding: 3px 9px; border-radius: 7px; font-size: 11px; font-weight: 700; letter-spacing: 0.6px; text-transform: uppercase; }
+.level-A1, .level-A2 { background: rgba(52,211,153,0.18); color: #34D399; }
+.level-B1, .level-B2 { background: rgba(251,191,36,0.18); color: #FBBF24; }
+.level-C1, .level-C2 { background: rgba(167,139,250,0.18); color: #A78BFA; }
